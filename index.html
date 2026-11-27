@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomar Misty Face & Amar Valobasha 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Hind Siliguri', sans-serif;
+      background: linear-gradient(135deg, #2c3e50, #4ca1af); /* শুরুতে মন খারাপের নীলচে আবহ */
+      transition: background 1.2s ease;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* মন ভালো হয়ে গেলে ব্যাকগ্রাউন্ডের রঙ */
+    body.happy-mode {
+      background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffe6fa);
+    }
+
+    /* এক জায়গায় স্থির থাকা মূল কার্ড */
+    .fixed-card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 35px 28px;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      z-index: 10;
+      transition: all 0.6s ease;
+    }
+
+    body.happy-mode .fixed-card {
+      box-shadow: 0 20px 50px rgba(230, 73, 128, 0.35);
+      border-color: #ffb3c6;
+    }
+
+    /* মিষ্টি মুখের ফ্রেম (এখানে চাইলে তার ছবিও দিতে পারবেন) */
+    .face-frame {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe3ec, #ffc2d1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      border: 4px solid #ff8fa3;
+      box-shadow: 0 8px 20px rgba(255, 117, 143, 0.3);
+      transition: transform 0.5s ease;
+    }
+
+    body.happy-mode .face-frame {
+      transform: scale(1.08);
+    }
+
+    /* ছবি বসাতে চাইলে এই ক্লাসটি কাজ করবে */
+    .face-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 12px;
+      transition: color 0.5s ease;
+    }
+
+    body.happy-mode h1 {
+      color: #d6336c;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    .highlight {
+      color: #e64980;
+      font-weight: 700;
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 12px 26px;
+      font-size: 16px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    body.happy-mode .btn {
+      background: linear-gradient(135deg, #ff758f, #ff4d6d);
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+    }
+
+    /* উড়ে বেড়ানো ভালোবাসার ইমোজি */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- এক জায়গায় স্থির থাকা কার্ড -->
+  <div class="fixed-card">
+    <div class="face-frame" id="faceBox">
+      <!-- ছবি দিতে চাইলে নিচের লাইনটির কমেন্ট তুলে দিয়ে ছবির নাম দিন -->
+      <!-- <img src="her-photo.jpg" alt="Misty Face" /> -->
+      <span id="faceEmoji">😔</span>
+    </div>
+
+    <h1 id="title">আগে মনটা খুব খারাপ ছিল...</h1>
+    <p id="message">চারপাশটা কেমন যেন থমকে ছিল, কোনো কিছুতেই ভালো লাগছিল না।</p>
+
+    <button class="btn" id="magicBtn" onclick="makeMeHappy()">তারপর তুমি এলে ✨</button>
+  </div>
+
+  <script>
+    let isHappy = false;
+
+    function makeMeHappy() {
+      if (isHappy) return;
+      isHappy = true;
+
+      document.body.classList.add('happy-mode');
+      document.getElementById('faceEmoji').textContent = '😊💖';
+      document.getElementById('title').textContent = 'তোমার মিষ্টি মুখটা দেখেই...';
+      document.getElementById('message').innerHTML =
+        'যখন তুমি এলে, <span class="highlight">তোমার ওই মিষ্টি হাসিতে</span> আমার সব মন খারাপ নিমেষেই ভালো হয়ে গেল! ❤️';
+
+      const btn = document.getElementById('magicBtn');
+      btn.textContent = 'তুমিই আমার ভালোবাসা 🫶';
+
+      // ভালোবাসার ইমোজি ছড়িয়ে দেওয়া
+      setInterval(createHeart, 350);
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      const emojis = ['💖', '🌸', '✨', '❤️', '🥰'];
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>
